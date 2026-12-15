@@ -4,6 +4,7 @@ import DownloadRoundedIcon from "@mui/icons-material/DownloadRounded";
 import { Document, Page, pdfjs } from "react-pdf";
 import "react-pdf/dist/esm/Page/AnnotationLayer.css";
 import { tokens, gradientText } from "../../theme";
+import { trackEvent } from "../../utils/analytics";
 
 pdfjs.GlobalWorkerOptions.workerSrc = `//unpkg.com/pdfjs-dist@${pdfjs.version}/build/pdf.worker.min.js`;
 
@@ -16,12 +17,17 @@ export default function Resume() {
   );
 
   useEffect(() => {
+    trackEvent("resume_view", { location: "resume_page" });
+  }, []);
+
+  useEffect(() => {
     const updateWidth = () => setDocWidth(Math.min(window.innerWidth - 48, 780));
     window.addEventListener("resize", updateWidth);
     return () => window.removeEventListener("resize", updateWidth);
   }, []);
 
   const handleDownload = async () => {
+    trackEvent("resume_download", { location: "resume_page" });
     try {
       const response = await fetch(RESUME_URL);
       if (!response.ok) throw new Error(`HTTP error status: ${response.status}`);

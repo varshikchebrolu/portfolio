@@ -6,12 +6,13 @@ import { SocialIcon } from "react-social-icons";
 import anime from "animejs";
 import DownloadRoundedIcon from "@mui/icons-material/DownloadRounded";
 import { tokens, gradientText } from "../../theme";
+import { trackEvent } from "../../utils/analytics";
 
 const Roles = [
+  "Full-Stack Engineer",
   "Software Engineer II",
-  "Full Stack Developer",
-  "React & Javascript Expert",
-  "AI & RAG Enthusiast",
+  "React & TypeScript Developer",
+  "Expanding into Applied AI",
 ];
 
 const stats = [
@@ -174,7 +175,7 @@ export default function Home() {
             <Button
               variant="contained"
               startIcon={<DownloadRoundedIcon />}
-              onClick={() => navigate("/resume")}
+              onClick={() => { trackEvent("resume_view", { location: "hero" }); navigate("/resume"); }}
               sx={{
                 px: "1.75rem",
                 py: "0.75rem",
@@ -192,7 +193,7 @@ export default function Home() {
             >
               View Resume
             </Button>
-            <Link to="contact" smooth duration={800} offset={-70}>
+            <Link to="contact" smooth duration={800} offset={-70} onClick={() => trackEvent("contact_click", { location: "hero" })}>
               <Button
                 variant="outlined"
                 sx={{
@@ -238,18 +239,20 @@ export default function Home() {
 
           {/* Socials */}
           <Box sx={{ display: "flex", gap: "1rem", justifyContent: { xs: "center", md: "flex-start" } }}>
-            <a href="mailto:chebroluvarshik@gmail.com" aria-label="Email">
+            <a href="mailto:chebroluvarshik@gmail.com" aria-label="Email" onClick={() => trackEvent("social_click", { network: "email", location: "hero" })}>
               <SocialIcon network="email" bgColor={tokens.surfaceAlt} fgColor="#9B6DFF" style={{ height: 44, width: 44 }} />
             </a>
             <SocialIcon
               url="https://github.com/varshikchebrolu"
               target="_blank"
+              onClick={() => trackEvent("social_click", { network: "github", location: "hero" })}
               fgColor="#ffffff"
               bgColor={tokens.surfaceAlt}
               style={{ height: 44, width: 44 }}
             />
             <SocialIcon
               url="https://www.linkedin.com/in/varshikchebrolu/"
+              onClick={() => trackEvent("social_click", { network: "linkedin", location: "hero" })}
               bgColor={tokens.surfaceAlt}
               fgColor="#0A66C2"
               target="_blank"

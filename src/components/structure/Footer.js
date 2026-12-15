@@ -5,6 +5,7 @@ import LinkedInIcon from "@mui/icons-material/LinkedIn";
 import InstagramIcon from "@mui/icons-material/Instagram";
 import MailRoundedIcon from "@mui/icons-material/MailRounded";
 import { tokens } from "../../theme";
+import { trackEvent } from "../../utils/analytics";
 
 const socials = [
   { icon: MailRoundedIcon, href: "mailto:chebroluvarshik@gmail.com", label: "Email", color: "#9B6DFF" },
@@ -44,6 +45,12 @@ export default function Footer() {
               href={s.href}
               target="_blank"
               rel="noopener noreferrer"
+              onClick={() =>
+                trackEvent("social_click", {
+                  network: s.label.toLowerCase(),
+                  location: "footer",
+                })
+              }
               sx={{
                 color: s.color,
                 border: `1px solid ${tokens.border}`,
