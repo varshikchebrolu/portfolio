@@ -6,13 +6,16 @@ import Button from "@mui/material/Button";
 import ArrowUpwardRoundedIcon from "@mui/icons-material/ArrowUpwardRounded";
 import MenuIcon from "@mui/icons-material/Menu";
 import { Menu, MenuItem, Fab, Fade } from "@mui/material";
-import { useNavigate } from "react-router-dom";
+import { useLocation, useNavigate } from "react-router-dom";
+import { trackEvent } from "../../utils/analytics";
 import { tokens, gradientText } from "../../theme";
 
 const headerItems = ["home", "about", "skills", "experience", "projects", "contact"];
 
 export default function Header() {
   const navigate = useNavigate();
+  const location = useLocation();
+  const onWriting = location.pathname.startsWith("/writing");
   const [isMobile, setIsMobile] = useState(false);
   const [activeSection, setActiveSection] = useState("home");
   const [scrolled, setScrolled] = useState(false);
@@ -147,6 +150,28 @@ export default function Header() {
                     {item}
                   </MenuItem>
                 ))}
+                <MenuItem
+                  onClick={() => {
+                    setAnchorEl(null);
+                    navigate("/writing");
+                  }}
+                  sx={{
+                    fontWeight: 600,
+                    color: onWriting ? tokens.accent : tokens.text,
+                  }}
+                >
+                  Writing
+                </MenuItem>
+                <MenuItem
+                  onClick={() => {
+                    setAnchorEl(null);
+                    trackEvent("resume_view", { location: "header_mobile" });
+                    navigate("/resume");
+                  }}
+                  sx={{ fontWeight: 600, color: tokens.text }}
+                >
+                  Resume
+                </MenuItem>
               </Menu>
             </Box>
           ) : (
@@ -180,8 +205,36 @@ export default function Header() {
                 </Button>
               ))}
               <Button
+                onClick={() => navigate("/writing")}
+                sx={{
+                  fontSize: "0.95rem",
+                  fontWeight: 600,
+                  textTransform: "capitalize",
+                  color: onWriting ? tokens.accent : tokens.textMuted,
+                  position: "relative",
+                  "&:hover": { color: tokens.text, background: "transparent" },
+                  "&::after": {
+                    content: '""',
+                    position: "absolute",
+                    bottom: 4,
+                    left: "50%",
+                    transform: "translateX(-50%)",
+                    width: onWriting ? "60%" : "0%",
+                    height: "2px",
+                    borderRadius: "2px",
+                    background: tokens.gradient,
+                    transition: "width 0.25s ease",
+                  },
+                }}
+              >
+                Writing
+              </Button>
+              <Button
                 variant="contained"
-                onClick={() => navigate("/resume")}
+                onClick={() => {
+                  trackEvent("resume_view", { location: "header" });
+                  navigate("/resume");
+                }}
                 sx={{
                   ml: "0.75rem",
                   fontWeight: 700,

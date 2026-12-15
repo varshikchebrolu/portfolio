@@ -15,6 +15,7 @@ import SendRoundedIcon from "@mui/icons-material/SendRounded";
 import { SocialIcon } from "react-social-icons";
 import emailjs from "@emailjs/browser";
 import Section from "../common/Section";
+import { trackEvent } from "../../utils/analytics";
 import SectionHeading from "../common/SectionHeading";
 import { tokens } from "../../theme";
 
@@ -138,11 +139,11 @@ export default function Contact() {
           </Box>
 
           <Box sx={{ display: "flex", gap: "1rem" }}>
-            <a href="mailto:chebroluvarshik@gmail.com" aria-label="Email">
+            <a href="mailto:chebroluvarshik@gmail.com" aria-label="Email" onClick={() => trackEvent("social_click", { network: "email", location: "contact" })}>
               <SocialIcon network="email" bgColor={tokens.surfaceAlt} fgColor="#9B6DFF" style={{ height: 46, width: 46 }} />
             </a>
-            <SocialIcon url="https://github.com/varshikchebrolu" target="_blank" fgColor="#ffffff" bgColor={tokens.surfaceAlt} style={{ height: 46, width: 46 }} />
-            <SocialIcon url="https://www.linkedin.com/in/varshikchebrolu/" bgColor={tokens.surfaceAlt} fgColor="#0A66C2" target="_blank" style={{ height: 46, width: 46 }} />
+            <SocialIcon url="https://github.com/varshikchebrolu" target="_blank" onClick={() => trackEvent("social_click", { network: "github", location: "contact" })} fgColor="#ffffff" bgColor={tokens.surfaceAlt} style={{ height: 46, width: 46 }} />
+            <SocialIcon url="https://www.linkedin.com/in/varshikchebrolu/" onClick={() => trackEvent("social_click", { network: "linkedin", location: "contact" })} bgColor={tokens.surfaceAlt} fgColor="#0A66C2" target="_blank" style={{ height: 46, width: 46 }} />
           </Box>
         </Box>
 
