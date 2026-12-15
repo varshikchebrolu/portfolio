@@ -5,6 +5,7 @@ import React from "react";
 import Section from "../common/Section";
 import SectionHeading from "../common/SectionHeading";
 import { tokens } from "../../theme";
+import { trackEvent } from "../../utils/analytics";
 
 const ProjectsDetails = [
   {
@@ -149,6 +150,7 @@ export default function Projects() {
                   href={project.githubLink}
                   target="_blank"
                   rel="noopener noreferrer"
+                  onClick={() => trackEvent("project_link_click", { project: project.name, link: "code" })}
                   style={{
                     display: "inline-flex",
                     alignItems: "center",
@@ -165,6 +167,7 @@ export default function Projects() {
                   href={project.githubLink}
                   target="_blank"
                   rel="noopener noreferrer"
+                  onClick={() => trackEvent("project_link_click", { project: project.name, link: "view_project" })}
                   style={{
                     display: "inline-flex",
                     alignItems: "center",

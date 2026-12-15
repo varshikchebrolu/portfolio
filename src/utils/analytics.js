@@ -1,4 +1,5 @@
 import { track } from "@vercel/analytics";
+import posthog from "posthog-js";
 
 // Detailed event tracking on top of basic Vercel Web Analytics page views.
 //
@@ -27,11 +28,30 @@ function readStoredUtm() {
 
 // Fire a custom event. Never throws.
 export function trackEvent(name, properties = {}) {
+  const props = { ...readStoredUtm(), ...properties };
+  try {
+    posthog.capture(name, props);
+  } catch (e) {
+    // PostHog not initialised (missing config) — never break the page.
+  }
   try {
     if (typeof track !== "function") return;
-    track(name, { ...readStoredUtm(), ...properties });
+    track(name, props);
   } catch (e) {
     // Analytics must never break the page.
+  }
+}
+
+// Send a structured log record to PostHog Logs. Only lines emitted through
+// this helper are exported (console output is not captured). Never throws.
+// Do not pass secrets, form contents or user data in attributes.
+export function logToPostHog(level, message, attributes = {}) {
+  try {
+    if (posthog.logger && typeof posthog.logger[level] === "function") {
+      posthog.logger[level](message, attributes);
+    }
+  } catch (e) {
+    // Logging must never break the page.
   }
 }
 
@@ -52,6 +72,7 @@ export function captureUtm() {
       // below still carries the params.
     }
     trackEvent("landing", { path: window.location.pathname });
+    logToPostHog("info", "tagged landing captured", { path: window.location.pathname });
   } catch (e) {
     // Never break the page for analytics.
   }

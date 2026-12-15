@@ -15,7 +15,7 @@ import SendRoundedIcon from "@mui/icons-material/SendRounded";
 import { SocialIcon } from "react-social-icons";
 import emailjs from "@emailjs/browser";
 import Section from "../common/Section";
-import { trackEvent } from "../../utils/analytics";
+import { trackEvent, logToPostHog } from "../../utils/analytics";
 import SectionHeading from "../common/SectionHeading";
 import { tokens } from "../../theme";
 
@@ -67,9 +67,15 @@ export default function Contact() {
       await emailjs.sendForm(EMAILJS.serviceId, EMAILJS.templateId, form, {
         publicKey: EMAILJS.publicKey,
       });
+      trackEvent("contact_form_submitted");
+      logToPostHog("info", "contact form sent");
       setSuccessMessage("Message sent successfully. Thank you!");
       setFormData({ name: "", email: "", message: "" });
     } catch (error) {
+      trackEvent("contact_form_failed");
+      logToPostHog("error", "contact form send failed", {
+        error_status: error && error.status ? error.status : undefined,
+      });
       setErrorMessage("Error sending message. Please try again later.");
       console.error(error);
     } finally {
